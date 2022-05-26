@@ -1,1 +1,102 @@
-Welcome to the shoppingList wiki!
+ifndef::imagesdir[]
+:imagesdir: ./images
+endif::[]
+
+# Welcome to the shoppingList wiki!
+
+[[sec:codebase]]
+== Code base
+
+### Client: 
+There are four main packages:
+
+- data -> Holds the models (DTOs) and datastores (which work as caches with access to CRUD methods) 
+- request -> Holds request classes for all main entities. Requests are made via HTTP to the backend REST endpoint
+- ui -> Contains activites and is divided into packages for each use case
+- utils -> Common functions to reduce redundancy in the code base
+
+### Server:
+
+The server file structure is divided by its use cases. Each subdirectory can contain:
+
+- controller -> Offers the REST endpoints to the frontend
+- entity -> Contains the entities and dictates the database scheme
+- service -> If needed, handles code that does not directly belong to the CRUD context
+
+[[sec:dataschema]]
+== Data Schema View
+
+[plantuml]
+.Data Schema
+[[fig:dataschema]]
+----
+class User {
+    id: Long
+    username: String 
+    email: String 
+    password: String 
+    staySignedIn: Boolean
+    signedIn : Boolean
+}
+
+class Item {
+    id: Long
+    name: String
+    description: String
+    defaultAmount: Integer
+    price: BigDecimal
+    imagePath: String
+}
+
+class ItemList {
+    id: Long
+    entries: List<ItemListEntry>
+    market: Market
+    owner: User
+    name: String
+    creationDate: Date
+}
+
+class ItemListEntry {
+    id: Long
+    item: Item
+    position: Integer
+    amount: Integer
+}
+
+class Market {
+    id: Long
+    store: String
+    location: String
+}
+
+class Route {
+    id: Long
+    name: String
+    itemLists: List<ItemList>
+    owner: User
+    creationDate: Date
+    subscribers: List<User>
+}
+
+Route "1" -- "*" ItemList: contains >
+Route "1" -- "*" User: owned by >
+ItemList "1" -- "*" ItemListEntry: contains >
+ItemListEntry "1" -- "1" Item: maps >
+ItemList "1" -- "*" Market: is valid for >
+ItemList "1" -- "*" User: owned by <
+----
+
+[[sec:ui]]
+== User Interfaces
+
+NOTE: Current UI is "functional"; not more, not less. Since this is no commercial app, that's fine.
+
+.Login page
+image:login.png[width=250px]
+
+.Item editor
+image:item_editor.png[width=250px]
+
+.ItemList editor
+image:shopping_list_editor.png[width=250px]
