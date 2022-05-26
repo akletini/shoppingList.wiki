@@ -29,7 +29,13 @@ The server file structure is divided by its use cases. Each subdirectory can con
 [plantuml]
 .Data Schema
 [[fig:dataschema]]
+
+image:Home.svg[width=500px]
+
+NOTE: ignore this part, GitHub won't render PlantUML...
 ----
+
+@startuml
 class User {
     id: Long
     username: String 
@@ -85,6 +91,8 @@ ItemList "1" -- "*" ItemListEntry: contains >
 ItemListEntry "1" -- "1" Item: maps >
 ItemList "1" -- "*" Market: is valid for >
 ItemList "1" -- "*" User: owned by <
+
+@enduml
 ----
 
 [[sec:ui]]
